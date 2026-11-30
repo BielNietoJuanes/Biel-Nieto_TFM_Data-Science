@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mockup · Observatorio del alquiler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#12203A;--mute:#5B6B82;--paper:#EEF2F5;--navy:#0C1830;--navy2:#9FB3C8;--rasp:#B2245F;--sun:#F4B942;--line:#D3DCE4}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1130px;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;position:relative}
+.serif{font-family:'TeX Gyre Pagella','Palatino Linotype',Georgia,serif}
+.app{display:grid;grid-template-columns:880px 720px;height:900px}
+.map{background:var(--navy);color:#fff;position:relative;padding:34px 40px}
+.map h1{font:600 30px/1.1 'TeX Gyre Pagella',Georgia,serif;letter-spacing:.2px}
+.map .sub{color:var(--navy2);font-size:14px;margin-top:6px}
+.search{position:absolute;top:34px;right:40px;width:230px;border:1px solid #2B3D5E;border-radius:999px;padding:9px 16px;color:#fff;font-size:14px;display:flex;justify-content:space-between}
+.search span{color:var(--navy2)}
+#dots{position:absolute;left:0;top:90px}
+.legend{position:absolute;left:40px;bottom:38px;width:300px}
+.legend .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#D9F0EC,#8FD0C9,#4A9BB8,#3F5BA9,#7A2E86,#B2245F)}
+.legend .t{display:flex;justify-content:space-between;color:var(--navy2);font-size:12px;margin-top:6px}
+.legend p{font-size:13px;margin-bottom:8px}
+.time{position:absolute;right:40px;bottom:38px;width:380px;text-align:right}
+.time b{font:600 20px 'TeX Gyre Pagella',Georgia,serif;display:block;margin-bottom:10px}
+.track{height:4px;background:#2B3D5E;border-radius:2px;position:relative}
+.track i{position:absolute;left:0;width:92%;top:0;bottom:0;background:var(--navy2);border-radius:2px}
+.track em{position:absolute;left:92%;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--sun);border:3px solid var(--navy);margin-left:-8px}
+.time small{display:flex;justify-content:space-between;color:var(--navy2);font-size:12px;margin-top:10px}
+.side{padding:34px 48px 0 52px;position:relative}
+.tag{position:absolute;top:34px;right:48px;font-size:12px;color:var(--mute);border:1px dashed var(--mute);border-radius:6px;padding:3px 9px}
+.side h2{font:600 58px/1 'TeX Gyre Pagella',Georgia,serif;margin-top:8px}
+.side .lab{color:var(--mute);margin-top:10px}
+.big{display:flex;align-items:baseline;gap:18px;margin-top:6px}
+.big b{font:600 88px/1 'TeX Gyre Pagella',Georgia,serif}
+.big u{text-decoration:none;font-size:20px;color:var(--mute)}
+.big .d{font-size:16px;color:var(--rasp);font-weight:600;margin-left:auto}
+.rank{margin-top:4px;color:var(--mute);font-size:14px}
+.chart{margin-top:22px}
+.chart h3{font:600 17px Inter;margin-bottom:2px}
+.chart p{color:var(--mute);font-size:13px;margin-bottom:6px}
+.note{margin-top:14px;border-left:4px solid var(--rasp);padding:4px 0 4px 16px;font-size:14px;max-width:600px}
+.states{height:190px;padding:20px 40px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.states h4{font:600 15px Inter;margin-bottom:8px}
+.states p{font-size:13.5px;color:#34445C;max-width:430px}
+.states .h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.chip{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:600;background:#F6DCE6;color:var(--rasp)}
+.ft{font-size:13px;color:var(--mute);padding:0 40px;position:absolute;bottom:22px}
+.c{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--ink);font:700 13px/26px Inter;text-align:center;box-shadow:0 0 0 3px rgba(244,185,66,.3)}
+</style></head><body>
+<div class="app">
+ <section class="map">
+  <h1>Observatorio del alquiler</h1>
+  <div class="sub">Renta media mensual por municipio en Cataluña</div>
+  <div class="search">Girona <span>Buscar municipio</span></div>
+  <svg id="dots" width="880" height="660" viewBox="0 0 880 660"></svg>
+  <div class="legend"><p>Renta media del alquiler</p><div class="bar"></div><div class="t"><span>400 €</span><span>900 €</span><span>1.400 €/mes</span></div></div>
+  <div class="time"><b>2.º trimestre 2025</b><div class="track"><i></i><em></em></div><small><span>2014</span><span>2025</span></small></div>
+ </section>
+ <section class="side">
+  <div class="tag">Datos ilustrativos</div>
+  <h2>Girona</h2>
+  <div class="lab">Renta media del alquiler, 2.º trimestre 2025</div>
+  <div class="big"><b>842</b><u>€ al mes</u><span class="d">+6,1 % en un año</span></div>
+  <div class="rank">Más cara que el 71 % de los municipios con dato publicado</div>
+  <div class="chart"><h3>Cómo ha evolucionado</h3><p>Renta publicada y estimación del modelo para los próximos trimestres</p><svg id="ser" width="620" height="360"></svg></div>
+  <div class="note">Estimación orientativa: en el periodo de prueba el modelo se equivoca de media 75 € (error del 10 %). No es el precio de una vivienda concreta.</div>
+ </section>
+</div>
+<div class="states">
+ <div><div class="h"><svg width="24" height="24"><circle cx="12" cy="12" r="6" fill="#EEF2F5" stroke="#B2245F" stroke-width="2" stroke-dasharray="3 2"/></svg><h4>Renta no publicada</h4></div><p>El municipio no publica este trimestre por confidencialidad. Mostramos el último dato y la estimación del modelo, marcada con un círculo hueco.</p></div>
+ <div><div class="h"><span class="chip">Fiabilidad baja</span></div><p>Menos de 8 trimestres con dato publicado. La estimación se oculta y se explica por qué; el histórico sigue visible.</p></div>
+ <div><div class="h"><h4>Sin resultados</h4></div><p>No encontramos «Vilass». ¿Quizá Vilassar de Mar? Sugerimos municipios parecidos en lugar de una pantalla vacía.</p></div>
+</div>
+<div class="ft">Fuente: Precio medio del alquiler de viviendas por municipio (INCASÒL, datos abiertos Generalitat). Error del modelo: MAE 75,32 € y MAPE 10,13 % en el conjunto de prueba.</div>
+<script>
+[['1','.search',-13,-13],['2','#dots',150,230],['3','.big b',-34,6],['4','.chart h3',-34,0],['5','.note',-38,6],['6','.time b',-34,0],['7','.states h4',-60,-4]].forEach(([n,q,dx,dy])=>{const r=document.querySelector(q).getBoundingClientRect(),e=document.createElement('span');e.className='c';e.textContent=n;e.style.left=(r.left+dx+scrollX)+'px';e.style.top=(r.top+dy+scrollY)+'px';document.body.appendChild(e)});
+</script>
+<script>
+const ns='http://www.w3.org/2000/svg',mk=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||document.getElementById('dots')).appendChild(e);return e};
+const stops=[[217,240,236],[143,208,201],[74,155,184],[63,91,169],[122,46,134],[178,36,95]];
+const col=v=>{const t=Math.max(0,Math.min(.9999,(v-400)/1000))*5,i=Math.floor(t),f=t-i,a=stops[i],b=stops[i+1];return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*f)).join()})`};
+const poly=[[3.32,42.32],[3.17,42.43],[2.95,42.47],[2.65,42.34],[2.35,42.40],[2.05,42.35],[1.95,42.43],[1.72,42.50],[1.45,42.43],[1.43,42.60],[1.30,42.72],[0.95,42.80],[0.72,42.86],[0.66,42.70],[0.70,42.50],[0.72,42.30],[0.55,42.05],[0.45,41.85],[0.35,41.65],[0.18,41.55],[0.16,41.30],[0.25,41.05],[0.30,40.80],[0.40,40.55],[0.55,40.52],[0.80,40.64],[0.90,40.72],[0.85,40.80],[1.05,41.05],[1.25,41.12],[1.55,41.20],[1.85,41.25],[2.17,41.38],[2.45,41.55],[2.78,41.67],[3.13,41.85],[3.20,42.10],[3.20,42.20]];
+const inside=(x,y)=>{let r=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[c,d]=poly[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
+const P=(lo,la)=>[170+(lo-.1)*200,(42.95-la)*200*1.34];
+const g=(lo,la,cx,cy,s)=>Math.exp(-Math.hypot((lo-cx)*.747,la-cy)/s);
+let row=0;
+for(let la=42.88;la>40.5;la-=.0335){row++;for(let lo=.14+(row%2)*.0225;lo<3.35;lo+=.045){if(!inside(lo,la))continue;
+ const v=450+560*g(lo,la,2.17,41.39,.7)+380*g(lo,la,2.17,41.42,.22)+150*g(lo,la,2.82,41.98,.2)+190*g(lo,la,1.25,41.12,.22)+90*g(lo,la,0.62,41.62,.2)+120*g(lo,la,2.9,41.7,.25)+36*Math.sin(lo*97+la*53)*Math.cos(la*71);
+ const[x,y]=P(lo,la);mk('circle',{cx:x,cy:y,r:3.3,fill:col(v),opacity:.95})}}
+const[gx,gy]=P(2.82,41.98);mk('circle',{cx:gx,cy:gy,r:13,fill:'none',stroke:'#F4B942','stroke-width':2.5});
+const lb=(t,lo,la,dx,dy)=>{const[x,y]=P(lo,la);mk('text',{x:x+dx,y:y+dy,fill:'#fff','font-size':13,'font-family':'Inter','font-weight':600,stroke:'#0C1830','stroke-width':4,'paint-order':'stroke'}).textContent=t};
+lb('Girona',2.82,41.98,18,-12);lb('Barcelona',2.17,41.39,-84,-2);lb('Tarragona',1.25,41.12,-86,8);lb('Lleida',0.62,41.62,-48,-12);
+const S=document.getElementById('ser'),L=46,R=10,T=12,B=28,w=620-L-R,h=360-T-B,N=48,X=i=>L+i*w/(N-1),Y=v=>T+(960-v)/400*h;
+const tr=i=>640+210*i/45,pub=i=>i==45?842:tr(i)+16*Math.sin(i*1.7)+8*Math.cos(i*.6),miss=[5,6,17,18,19,30,38];
+[600,700,800,900].forEach(v=>{mk('line',{x1:L,x2:L+w,y1:Y(v),y2:Y(v),stroke:'#D3DCE4'},S);mk('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#5B6B82'},S).textContent=v});
+for(let y=2014;y<=2024;y+=2)mk('text',{x:X((y-2014)*4),y:h+T+20,'text-anchor':'middle','font-size':12,fill:'#5B6B82'},S).textContent=y;
+mk('polygon',{points:[44,47].map(i=>`${X(i)},${Y(tr(i)+75)}`).concat([47,44].map(i=>`${X(i)},${Y(tr(i)-75)}`)).join(' '),fill:'#B2245F','fill-opacity':.15},S);
+mk('polyline',{points:[...Array(N)].map((_,i)=>`${X(i)},${Y(tr(i))}`).join(' '),fill:'none',stroke:'#B2245F','stroke-width':2},S);
+const pr=[...Array(46).keys()].filter(i=>!miss.includes(i));
+for(let k=1;k<pr.length;k++){const a=pr[k-1],b=pr[k];mk('line',{x1:X(a),y1:Y(pub(a)),x2:X(b),y2:Y(pub(b)),stroke:'#12203A','stroke-width':2.4,'stroke-dasharray':b-a>1?'4 4':'0'},S)}
+miss.forEach(i=>mk('circle',{cx:X(i),cy:Y(tr(i)),r:4.2,fill:'#EEF2F5',stroke:'#B2245F','stroke-width':2},S));
+mk('circle',{cx:X(45),cy:Y(842),r:5,fill:'#12203A',stroke:'#F4B942','stroke-width':3},S);
+const tx=(t,x,y,c,a)=>{mk('text',{x,y,fill:c,'font-size':12.5,'font-weight':600,'text-anchor':a||'start'},S).textContent=t};
+tx('Renta publicada',X(10),Y(tr(10))-34,'#12203A');tx('Estimación del modelo',X(30),Y(tr(30))+44,'#B2245F');tx('±75 €',X(47)-6,Y(tr(47)-75)+18,'#B2245F','end');
+</script>
+</body></html>

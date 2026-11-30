@@ -9,9 +9,9 @@ Proyecto del Trabajo Final de Máster para explorar la evolución de la renta me
 | Propuesta | Comparación de tres ideas de producto y selección del observatorio del alquiler | Completada — [Entrega 01](docs/entregas/01_ideas_producto.md) |
 | Preparación de datos | Descarga, limpieza y construcción de las capas Bronze, Silver y Gold | Implementada y ejecutada — [Entrega 02](docs/entregas/02_datos_y_preparacion.md) |
 | Modelado | Comparación de modelos con partición temporal y guardado del modelo seleccionado | Implementada y ejecutada — [Entrega 03](docs/entregas/03_modelado.md) |
-| Aplicación | Cuadro de mando para explorar los resultados | Pendiente |
+| Diseño UX y frontal | Diseño de la pantalla principal y definición del flujo del usuario | Diseñada — [Entrega 04](docs/entregas/04_diseno_frontal_ux.md) |
 
-El proyecto está actualmente en la fase de modelado. El prototipo de aplicación todavía no está implementado.
+El diseño del frontal está definido y documentado. El mockup es estático y sirve como especificación visual; la aplicación funcional se implementará en la fase del MVP.
 
 ## Fuente y alcance de los datos
 
@@ -109,18 +109,30 @@ También se puede abrir [`notebooks/03_modelado.ipynb`](notebooks/03_modelado.ip
 - `reports/predicciones_test.csv`: predicciones sobre el conjunto de prueba.
 - `reports/real_vs_predicho.png` y `reports/evolucion_test.png`: gráficos de evaluación.
 
+## Entrega 04: diseño UX y frontal
+
+La pantalla propuesta combina un mapa exploratorio de Cataluña con la ficha y evolución del municipio seleccionado. El diseño incorpora el buscador, la selección de periodo, la diferenciación entre rentas publicadas y estimadas, y estados para datos no publicados, baja fiabilidad y búsquedas sin resultados.
+
+- [Documento de la entrega 04](docs/entregas/04_diseno_frontal_ux.md): utilidad, flujo, decisiones de diseño, estados y continuidad hacia el MVP.
+- [Mockup de la pantalla principal](docs/img/04_mockup_pantalla_principal.png): referencia visual estática.
+- [Código fuente HTML del mockup](docs/mockup/index.html): puede abrirse directamente en un navegador.
+
+El mockup no es interactivo ni una aplicación implementada. Los valores y el periodo del ejemplo de Girona, así como la distribución y los colores de los puntos del mapa, son ilustrativos. La MAE mostrada procede de la evaluación del modelo de la Entrega 03; es un error medio observado, no un intervalo de confianza ni una garantía para cada municipio. El conjunto de datos no incluye ingresos de los hogares, por lo que el proyecto muestra evolución de la renta y no mide asequibilidad frente a ingresos.
+
 ## Estructura principal
 
 ```text
-app/                         futura aplicación; pendiente de implementar
+app/                         futura aplicación del MVP; pendiente de implementar
 data/bronze/                 descarga original
 data/silver/                 datos normalizados
 data/gold/                   conjunto listo para análisis y modelado
-docs/entregas/               documentación de las fases
+docs/entregas/               documentación de las fases 01 a 04
+docs/img/                    imágenes de las entregas y del mockup
+docs/mockup/                 código fuente HTML del mockup
 models/                      modelos y metadatos generados
 notebooks/03_modelado.ipynb  inspección de datos y ejecución del entrenamiento
 reports/                     métricas, predicciones y gráficos
 src/data/                    descarga, limpieza y construcción del dataset
 src/models/                  entrenamiento y evaluación
-tests/                       reservado para pruebas automatizadas
+tests/                       pruebas automatizadas
 ```
