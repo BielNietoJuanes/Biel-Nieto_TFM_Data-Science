@@ -57,7 +57,7 @@ Copia de la descarga original, sin transformaciones, para mantener la trazabilid
 | `renta_euros_mes` | Renta media mensual en euros |
 | `tramo_precios` | Tramo de precios publicado |
 
-`fecha_periodo` se calcula interpretando las etiquetas catalanas publicadas —como `gener-març`, `abril-juny` y `gener-desembre`— y se asigna al inicio del trimestre correspondiente. En la ejecución documentada se interpretaron todas las fechas.
+`fecha_periodo` se calcula interpretando las cuatro etiquetas catalanas trimestrales (`gener-març`, `abril-juny`, `juliol-setembre` y `octubre-desembre`) y se asigna al inicio del trimestre correspondiente. Se excluyen los periodos acumulados `gener-juny`, `gener-setembre` y `gener-desembre` para evitar duplicar el mismo dato municipal en varios periodos.
 
 ## 4. Ejecución
 Desde PowerShell, en la raíz del proyecto y con las dependencias instaladas:
@@ -81,9 +81,9 @@ Desde PowerShell, en la raíz del proyecto y con las dependencias instaladas:
 |---|---|
 | Filas Bronce | 47.541 |
 | Filas Plata | 47.541 |
-| Filas Oro | 47.541 |
-| Municipios distintos | 945 |
-| Rentas ausentes/anonimizadas | 20.947 |
+| Filas Oro | 20.324 |
+| Municipios distintos | 942 |
+| Rentas ausentes/anonimizadas | 10.498 |
 | Periodos no interpretados | 0 |
 
 ## 7. Reproducibilidad

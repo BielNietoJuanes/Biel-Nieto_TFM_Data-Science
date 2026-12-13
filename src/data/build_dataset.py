@@ -9,11 +9,8 @@ DESTINO = RAIZ / "data" / "gold" / "alquiler_municipios_dataset.csv"
 TRIMESTRES_POR_PERIODO = {
     "gener-març": 1,
     "abril-juny": 2,
-    "gener-juny": 2,
     "juliol-setembre": 3,
-    "gener-setembre": 3,
     "octubre-desembre": 4,
-    "gener-desembre": 4,
 }
 
 
@@ -42,7 +39,17 @@ def main():
     datos["contratos"] = pd.to_numeric(datos["contratos"], errors="coerce").astype("Int64")
     columnas = ["codigo_territorial", "municipio", "anio", "periodo", "fecha_periodo",
                 "contratos", "renta_euros_mes", "tramo_precios"]
+    datos = datos[datos["fecha_periodo"].notna()].copy()
     oro = datos[columnas].sort_values(["codigo_territorial", "fecha_periodo"])
+    duplicados = oro.duplicated(
+        subset=["codigo_territorial", "fecha_periodo"], keep=False
+    )
+    if duplicados.any():
+        ejemplos = oro.loc[duplicados, ["codigo_territorial", "municipio", "fecha_periodo"]].head()
+        raise ValueError(
+            "Hay filas duplicadas por municipio y trimestre:\n"
+            f"{ejemplos.to_string(index=False)}"
+        )
     DESTINO.parent.mkdir(parents=True, exist_ok=True)
     oro.to_csv(DESTINO, index=False, encoding="utf-8", date_format="%Y-%m-%d")
     print(f"Conjunto final guardado: {DESTINO}")

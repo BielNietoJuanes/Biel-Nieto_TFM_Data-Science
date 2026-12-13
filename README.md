@@ -10,8 +10,9 @@ Proyecto del Trabajo Final de Máster para explorar la evolución de la renta me
 | Preparación de datos | Descarga, limpieza y construcción de las capas Bronze, Silver y Gold | Implementada y ejecutada — [Entrega 02](docs/entregas/02_datos_y_preparacion.md) |
 | Modelado | Comparación de modelos con partición temporal y guardado del modelo seleccionado | Implementada y ejecutada — [Entrega 03](docs/entregas/03_modelado.md) |
 | Diseño UX y frontal | Diseño de la pantalla principal y definición del flujo del usuario | Diseñada — [Entrega 04](docs/entregas/04_diseno_frontal_ux.md) |
+| Aplicación completa | API FastAPI, frontal React/TypeScript y despliegue local | Implementada — [Entrega 05](docs/entregas/05_aplicacion.md) |
 
-El diseño del frontal está definido y documentado. El mockup es estático y sirve como especificación visual; la aplicación funcional se implementará en la fase del MVP.
+El diseño del frontal está definido y documentado. El mockup es estático y sirve como referencia visual; la aplicación funcional ya está implementada con API y frontal.
 
 ## Fuente y alcance de los datos
 
@@ -35,7 +36,7 @@ models/ y reports/
 
 - **Bronze:** conserva la descarga original.
 - **Silver:** normaliza los nombres y tipos de las columnas, conserva el código municipal como texto y trata marcadores de confidencialidad como ausentes. Se filtran los registros cuyo ámbito es `Municipi`.
-- **Gold:** genera `fecha_periodo` a partir de los periodos publicados, incluyendo etiquetas como `gener-març`, `abril-juny` y `gener-desembre`.
+- **Gold:** genera `fecha_periodo` a partir de los cuatro trimestres publicados (`gener-març`, `abril-juny`, `juliol-setembre` y `octubre-desembre`) y excluye los acumulados anualizados.
 - **Modelado:** utiliza `renta_euros_mes` como objetivo y el municipio, año y trimestre como variables de entrada. Compara Ridge, HistGradientBoosting y una referencia basada en la mediana histórica municipal. La evaluación reserva los periodos más recientes para prueba.
 
 Los datos de `data/` y los modelos de `models/` se generan localmente y están excluidos del control de versiones por `.gitignore`. Hay que ejecutar el proceso de datos para reconstruirlos.
@@ -46,22 +47,22 @@ Resultados calculados sobre los archivos disponibles localmente; pueden cambiar 
 
 | Indicador | Resultado |
 |---|---:|
-| Filas en Bronze, Silver y Gold | 47.541 |
-| Municipios | 945 |
-| Fechas interpretables en Gold | 47.541 |
-| Rentas positivas | 26.594 |
-| Rentas ausentes | 20.947 |
-| Periodos usados por el modelo | 42 |
-| Filas de entrenamiento / prueba | 20.475 / 6.119 |
-| Fecha de corte temporal | 2024-04-01 |
+| Filas en Bronze / Silver / Gold | 47.541 / 47.541 / 20.324 |
+| Municipios | 942 |
+| Fechas interpretables en Gold | 20.324 |
+| Rentas positivas | 9.826 |
+| Rentas ausentes | 10.498 |
+| Periodos usados por el modelo | 30 |
+| Filas de entrenamiento / prueba | 8.159 / 1.667 |
+| Fecha de corte temporal | 2025-01-01 |
 
 ### Métricas en el conjunto de prueba
 
 | Modelo | MAE (euros) | RMSE (euros) | MAPE (%) |
 |---|---:|---:|---:|
-| Ridge | **75,32** | **108,38** | **10,13** |
-| HistGradientBoosting | 111,94 | 147,24 | 16,48 |
-| Referencia por municipio | 123,53 | 149,76 | 17,74 |
+| Ridge | **61,54** | **94,47** | **8,69** |
+| HistGradientBoosting | 106,10 | 146,17 | 14,97 |
+| Referencia por municipio | 108,68 | 138,49 | 14,86 |
 
 Ridge obtuvo el menor MAE en esta partición y se guardó como modelo para el MVP. La evaluación temporal no garantiza el mismo rendimiento en datos futuros ni en todos los municipios.
 
@@ -103,7 +104,7 @@ También se puede abrir [`notebooks/03_modelado.ipynb`](notebooks/03_modelado.ip
 
 ## Artefactos del entrenamiento
 
-- `models/modelo_alquiler.joblib`: pipeline Ridge para su carga en la futura aplicación.
+- `models/modelo_alquiler.joblib`: pipeline Ridge cargado por la aplicación.
 - `models/metadatos_modelo.json`: resumen del modelo y de la partición temporal.
 - `reports/metricas_modelos.csv`: métricas comparativas.
 - `reports/predicciones_test.csv`: predicciones sobre el conjunto de prueba.
@@ -119,14 +120,58 @@ La pantalla propuesta combina un mapa exploratorio de Cataluña con la ficha y e
 
 El mockup no es interactivo ni una aplicación implementada. Los valores y el periodo del ejemplo de Girona, así como la distribución y los colores de los puntos del mapa, son ilustrativos. La MAE mostrada procede de la evaluación del modelo de la Entrega 03; es un error medio observado, no un intervalo de confianza ni una garantía para cada municipio. El conjunto de datos no incluye ingresos de los hogares, por lo que el proyecto muestra evolución de la renta y no mide asequibilidad frente a ingresos.
 
+## Entrega 05: aplicación completa
+
+La aplicación incluye API FastAPI y frontal React/Vite. La capa Oro conserva únicamente
+los cuatro trimestres oficiales y el modelo se reentrena con ese conjunto.
+
+### Arranque
+
+```powershell
+# API
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+
+# Web, en otra terminal
+cd app\web
+npm install
+npm run dev
+```
+
+Scripts equivalentes:
+
+```powershell
+.\scripts\start-api.ps1
+.\scripts\start-web.ps1
+```
+
+La web queda en `http://localhost:5173`. Para ver datos ilustrativos:
+`http://localhost:5173/?demo=1`.
+
+### Generación de datos
+
+```powershell
+.\.venv\Scripts\python.exe src\data\build_geo.py
+.\.venv\Scripts\python.exe src\data\build_dataset.py
+.\.venv\Scripts\python.exe src\models\train_models.py
+```
+
+### Pruebas y construcción
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+cd app\web
+npm run build
+```
+
 ## Estructura principal
 
 ```text
-app/                         futura aplicación del MVP; pendiente de implementar
+api/                         API FastAPI
+app/web/                     aplicación React y TypeScript
 data/bronze/                 descarga original
 data/silver/                 datos normalizados
 data/gold/                   conjunto listo para análisis y modelado
-docs/entregas/               documentación de las fases 01 a 04
+docs/entregas/               documentación de las fases 01 a 05
 docs/img/                    imágenes de las entregas y del mockup
 docs/mockup/                 código fuente HTML del mockup
 models/                      modelos y metadatos generados
