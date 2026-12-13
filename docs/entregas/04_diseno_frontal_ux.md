@@ -2,7 +2,7 @@
 
 **Proyecto:** Observatorio de la asequibilidad del alquiler en Cataluña  
 **Fase:** 3 — Diseño del frontal  
-**Estado:** diseño definido. El mockup es una referencia visual estática; la aplicación funcional se implementará en el MVP.
+**Estado:** diseño definido e implementado. El mockup sigue disponible como referencia visual estática y la aplicación funcional se encuentra en la Entrega 05.
 
 ## Mockup de la pantalla principal
 
@@ -10,7 +10,7 @@
 
 El archivo fuente está en [`docs/mockup/index.html`](../mockup/index.html) y se puede abrir directamente en un navegador.
 
-> **Datos ilustrativos:** todos los valores y el periodo de la ficha de Girona, su evolución y los puntos y colores del mapa son ejemplos visuales, no observaciones verificadas del conjunto Gold. Las métricas del modelo sí corresponden a la evaluación temporal de la Entrega 03. El margen visual de ±75 € redondea la MAE de 75,32 €; no es un intervalo de confianza ni una garantía de error para un municipio concreto.
+> **Datos ilustrativos:** todos los valores y el periodo de la ficha de Girona, su evolución y los puntos y colores del mapa son ejemplos visuales, no observaciones verificadas del conjunto Gold. Las métricas del modelo sí corresponden a la evaluación temporal de la Entrega 03. El margen visual de ±61,54 € redondea la MAE de 61,54 €; no es un intervalo de confianza ni una garantía de error para un municipio concreto.
 
 ## 1. Utilidad y valor del producto
 
@@ -86,7 +86,7 @@ El mockup está construido con HTML y SVG autocontenidos. No necesita instalar d
 - **Búsqueda sin resultados:** informar de que no se encontró el municipio y ofrecer coincidencias aproximadas cuando sea posible.
 - **Fallo de carga:** explicar qué recurso falta y cómo regenerarlo usando los procesos documentados del proyecto; evitar una pantalla vacía o resultados de ejemplo que parezcan reales.
 
-El modelo Ridge utiliza municipio, año y trimestre. La MAE de 75,32 € y el MAPE de 10,13 % corresponden a la partición de prueba de la Entrega 03. La MAE resume el error medio de esa evaluación: no es un margen estadístico, no garantiza el error por municipio y no debe presentarse como intervalo de confianza. La aplicación deberá describir el resultado como una **estimación de tendencia** y comunicar estas limitaciones.
+El modelo Ridge utiliza municipio, año y trimestre. Tras conservar únicamente los trimestres oficiales, la MAE actual es 61,54 € y el MAPE 8,69 % en la partición temporal de prueba. La MAE resume el error medio de esa evaluación: no es un margen estadístico, no garantiza el error por municipio y no debe presentarse como intervalo de confianza. La aplicación describe el resultado como una **estimación de tendencia** y comunica estas limitaciones.
 
 ## 5. Continuidad hacia el MVP final
 

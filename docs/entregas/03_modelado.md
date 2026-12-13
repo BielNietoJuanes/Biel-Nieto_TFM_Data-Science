@@ -12,7 +12,7 @@ Entrenar y comparar modelos para estimar la renta mensual del alquiler por munic
 
 El modelado parte de `data/gold/alquiler_municipios_dataset.csv`, generado a partir de la estadística municipal de alquiler descrita en la [Entrega 02](./02_datos_y_preparacion.md).
 
-La preparación considera únicamente filas con fecha interpretable y renta mensual positiva. Las rentas anonimizadas o ausentes se mantienen como ausentes y no se usan como objetivo de entrenamiento. Para interpretar las fechas, el proceso de datos reconoce los periodos catalanes publicados —por ejemplo, `gener-març`, `abril-juny` y `gener-desembre`— y los asigna al inicio del trimestre correspondiente.
+La preparación considera únicamente filas con fecha interpretable y renta mensual positiva. Las rentas anonimizadas o ausentes se mantienen como ausentes y no se usan como objetivo de entrenamiento. El proceso reconoce los cuatro periodos catalanes trimestrales (`gener-març`, `abril-juny`, `juliol-setembre` y `octubre-desembre`) y excluye los acumulados.
 
 ## 3. Variables y modelos
 
@@ -31,23 +31,23 @@ La partición es temporal: se ordenan los periodos, se usan aproximadamente los 
 
 | Indicador | Resultado |
 |---|---:|
-| Filas del conjunto Oro | 47.541 |
-| Municipios | 945 |
-| Fechas interpretables | 47.541 |
-| Rentas positivas | 26.594 |
-| Rentas ausentes | 20.947 |
-| Periodos usados por el modelo | 42 |
-| Filas de entrenamiento | 20.475 |
-| Filas de prueba | 6.119 |
-| Fecha de corte | 2024-04-01 |
+| Filas del conjunto Oro | 20.324 |
+| Municipios | 942 |
+| Fechas interpretables | 20.324 |
+| Rentas positivas | 9.826 |
+| Rentas ausentes | 10.498 |
+| Periodos usados por el modelo | 30 |
+| Filas de entrenamiento | 8.159 |
+| Filas de prueba | 1.667 |
+| Fecha de corte | 2025-01-01 |
 
 ### Métricas en el conjunto de prueba
 
 | Modelo | MAE (euros) | RMSE (euros) | MAPE (%) |
 |---|---:|---:|---:|
-| Ridge | **75,32** | **108,38** | **10,13** |
-| HistGradientBoosting | 111,94 | 147,24 | 16,48 |
-| Referencia por municipio | 123,53 | 149,76 | 17,74 |
+| Ridge | **61,54** | **94,47** | **8,69** |
+| HistGradientBoosting | 106,10 | 146,17 | 14,97 |
+| Referencia por municipio | 108,68 | 138,49 | 14,86 |
 
 Ridge obtiene el menor MAE entre los modelos evaluados y se guarda como modelo para el MVP. Estas métricas corresponden a la versión local del conjunto de datos y pueden variar si se descarga una versión actualizada.
 
